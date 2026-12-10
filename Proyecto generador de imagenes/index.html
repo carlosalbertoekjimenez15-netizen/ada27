@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog de Álgebra</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f111a;
+      color: #e2e8f0;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .blog-container {
+      max-width: 850px;
+      margin: 0 auto;
+      background-color: #1e2139;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    header {
+      border-bottom: 2px solid #2d3748;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #63b3ed;
+      margin: 10px 0;
+      font-size: 2.4em;
+    }
+
+    h2 {
+      color: #68d391;
+      border-bottom: 1px solid #2d3748;
+      padding-bottom: 10px;
+      margin-top: 20px;
+    }
+
+    .back-link {
+      color: #a0aec0;
+      text-decoration: none;
+      font-size: 0.9em;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #63b3ed;
+    }
+
+    .post-meta {
+      font-size: 0.95em;
+      color: #718096;
+      font-weight: 600;
+      background-color: #1a202c;
+      padding: 10px 15px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .intro {
+      font-size: 1.1em;
+      margin-bottom: 40px;
+      color: #cbd5e0;
+    }
+
+    .product-section {
+      background-color: #252a41;
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 35px;
+      border-left: 5px solid #63b3ed;
+    }
+
+    .rule {
+      background-color: #1a202c;
+      padding: 18px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-style: italic;
+      border-left: 3px solid #f6ad55;
+      color: #e2e8f0;
+    }
+
+    .example {
+      margin-bottom: 25px;
+    }
+
+    ol {
+      background-color: #1a202c;
+      padding: 20px 20px 20px 45px;
+      border-radius: 6px;
+      margin-top: 15px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    code {
+      background-color: #000;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: #fbd38d;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.1em;
+      font-weight: 600;
+    }
+
+    .toggle-btn {
+      background-color: #4a5568;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-btn:hover {
+      background-color: #2b6cb0;
+    }
+
+    .table-container {
+      margin-top: 20px;
+      background-color: #1a202c;
+      padding: 25px;
+      border-radius: 8px;
+      border: 1px solid #4a5568;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    th, td {
+      border: 1px solid #4a5568;
+      padding: 15px;
+      font-size: 1.1em;
+    }
+
+    th {
+      background-color: #2d3748;
+      color: #63b3ed;
+    }
+
+    td {
+      background-color: #252a41;
+    }
+
+    .sum {
+      text-align: center;
+      font-weight: 600;
+      color: #9ae6b4;
+      background-color: #111;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blog-container">
+    <header>
+
+      <div class="post-meta">
+        <span>Autor: Carlos Ek</span> | <span>Entradas de Álgebra</span>
+        
+        <div style="margin-top: 15px; display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="entradas/factorizacion.html" class="back-link" style="background-color: #2d3748; padding: 8px 12px; border-radius: 6px;">→ Factorización I</a>
+          <a href="entradas/factorizacion2.html" class="back-link" style="background-color: #2d3748; padding: 8px 12px; border-radius: 6px;">→ Factorización II</a>
+          <a href="entradas/ecuaciones.html" class="back-link" style="background-color: #2d3748; padding: 8px 12px; border-radius: 6px;">→ Ecuaciones de Primer Grado</a>
+          <a href="#matrices1" class="back-link" style="background-color: #2d3748; padding: 8px 12px; border-radius: 6px;">→ Matrices I</a>
+          <a href="#matrices2" class="back-link" style="background-color: #2d3748; padding: 8px 12px; border-radius: 6px;">→ Matrices II</a>
+          <a href="#matrices3" class="back-link" style="background-color: #2d3748; padding: 8px 12px; border-radius: 6px;">→ Matrices III</a>
+          <a href="#matrices4" class="back-link" style="background-color: #2d3748; padding: 8px 12px; border-radius: 6px;">→ Matrices IV</a>
+          <a href="graficador.html" class="back-link" style="background-color: #2b6cb0; color: white; padding: 8px 12px; border-radius: 6px;">→ Graficador de Matrices</a>
+        </div>
+      </div> 
+    </header>
+
+    <article>
+      <p class="intro">En esta entrada explicaremos los cuatro productos notables principales. Estas reglas matemáticas nos permiten encontrar el resultado de ciertas multiplicaciones algebraicas de forma directa, ahorrando tiempo.</p>
+
+      <!-- 1. Binomio al cuadrado -->
+      <section class="product-section">
+        <h2>1. Binomio al Cuadrado</h2>
+        <div class="rule">
+          <strong>Regla:</strong> El resultado es igual al cuadrado del primer término, más (o menos, dependiendo del signo) el doble del producto del primer término por el segundo, más el cuadrado del segundo término.
+        </div>
+        <div class="example">
+          <strong>Ejemplo paso a paso:</strong> <code>(3x + 4y)<sup>2</sup></code>
+          <ol>
+            <li>Cuadrado del primero: <code>(3x)<sup>2</sup> = 9x<sup>2</sup></code></li>
+            <li>Doble del primero por el segundo: <code>2(3x)(4y) = 24xy</code></li>
+            <li>Cuadrado del segundo: <code>(4y)<sup>2</sup> = 16y<sup>2</sup></code></li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>9x<sup>2</sup> + 24xy + 16y<sup>2</sup></code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('table1', this)">Ver comprobación (Método de tabla)</button>
+        <div id="table1" class="table-container hidden">
+          <table>
+            <tr>
+              <th>×</th>
+              <th>3x</th>
+              <th>+4y</th>
+            </tr>
+            <tr>
+              <th>3x</th>
+              <td>9x<sup>2</sup></td>
+              <td>+12xy</td>
+            </tr>
+            <tr>
+              <th>+4y</th>
+              <td>+12xy</td>
+              <td>+16y<sup>2</sup></td>
+            </tr>
+          </table>
+          <p class="sum">Suma: <code>9x<sup>2</sup> + 12xy + 12xy + 16y<sup>2</sup> = 9x<sup>2</sup> + 24xy + 16y<sup>2</sup></code></p>
+        </div>
+      </section>
+
+      <!-- 2. Binomio al cubo -->
+      <section class="product-section">
+        <h2>2. Binomio al Cubo</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Es igual al cubo del primer término, más el triple producto del cuadrado del primero por el segundo, más el triple producto del primero por el cuadrado del segundo, más el cubo del segundo término.
+        </div>
+        <div class="example">
+          <strong>Ejemplo paso a paso:</strong> <code>(x + 4)<sup>3</sup></code>
+          <ol>
+            <li>Cubo del primero: <code>(x)<sup>3</sup> = x<sup>3</sup></code></li>
+            <li>Triple del 1º al cuadrado por el 2º: <code>3(x<sup>2</sup>)(4) = 12x<sup>2</sup></code></li>
+            <li>Triple del 1º por el 2º al cuadrado: <code>3(x)(4<sup>2</sup>) = 3(x)(16) = 48x</code></li>
+            <li>Cubo del segundo: <code>(4)<sup>3</sup> = 64</code></li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>x<sup>3</sup> + 12x<sup>2</sup> + 48x + 64</code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('table2', this)">Ver comprobación (Método de tabla)</button>
+        <div id="table2" class="table-container hidden">
+          <p><small>Para comprobar, multiplicamos <code>(x + 4)</code> por el resultado de <code>(x + 4)<sup>2</sup></code> que es <code>(x<sup>2</sup> + 8x + 16)</code></small></p>
+          <table>
+            <tr>
+              <th>×</th>
+              <th>x<sup>2</sup></th>
+              <th>+8x</th>
+              <th>+16</th>
+            </tr>
+            <tr>
+              <th>x</th>
+              <td>x<sup>3</sup></td>
+              <td>+8x<sup>2</sup></td>
+              <td>+16x</td>
+            </tr>
+            <tr>
+              <th>+4</th>
+              <td>+4x<sup>2</sup></td>
+              <td>+32x</td>
+              <td>+64</td>
+            </tr>
+          </table>
+          <p class="sum">Suma agrupando términos: <code>x<sup>3</sup> + (8x<sup>2</sup> + 4x<sup>2</sup>) + (16x + 32x) + 64 = x<sup>3</sup> + 12x<sup>2</sup> + 48x + 64</code></p>
+        </div>
+      </section>
+
+      <!-- 3. Binomios con término común -->
+      <section class="product-section">
+        <h2>3. Binomios con Término Común</h2>
+        <div class="rule">
+          <strong>Regla:</strong> El resultado es el cuadrado del término común, más la suma algebraica de los términos no comunes multiplicada por el término común, más el producto de los términos no comunes.
+        </div>
+        <div class="example">
+          <strong>Ejemplo paso a paso:</strong> <code>(x + 6)(x - 2)</code>
+          <ol>
+            <li>Cuadrado del común: <code>(x)<sup>2</sup> = x<sup>2</sup></code></li>
+            <li>Suma de no comunes por el común: <code>(+6 - 2)(x) = 4x</code></li>
+            <li>Producto de no comunes: <code>(+6)(-2) = -12</code></li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>x<sup>2</sup> + 4x - 12</code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('table3', this)">Ver comprobación (Método de tabla)</button>
+        <div id="table3" class="table-container hidden">
+          <table>
+            <tr>
+              <th>×</th>
+              <th>x</th>
+              <th>+6</th>
+            </tr>
+            <tr>
+              <th>x</th>
+              <td>x<sup>2</sup></td>
+              <td>+6x</td>
+            </tr>
+            <tr>
+              <th>-2</th>
+              <td>-2x</td>
+              <td>-12</td>
+            </tr>
+          </table>
+          <p class="sum">Suma: <code>x<sup>2</sup> + 6x - 2x - 12 = x<sup>2</sup> + 4x - 12</code></p>
+        </div>
+      </section>
+
+      <!-- 4. Binomios conjugados -->
+      <section class="product-section">
+        <h2>4. Binomios Conjugados</h2>
+        <div class="rule">
+          <strong>Regla:</strong> El producto de dos binomios conjugados es igual a una diferencia de cuadrados. Es decir, el cuadrado del primer término menos el cuadrado del segundo término.
+        </div>
+        <div class="example">
+          <strong>Ejemplo paso a paso:</strong> <code>(5x + 7y)(5x - 7y)</code>
+          <ol>
+            <li>Cuadrado del primer término: <code>(5x)<sup>2</sup> = 25x<sup>2</sup></code></li>
+            <li>Menos el cuadrado del segundo término: <code>-(7y)<sup>2</sup> = -49y<sup>2</sup></code></li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>25x<sup>2</sup> - 49y<sup>2</sup></code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('table4', this)">Ver comprobación (Método de tabla)</button>
+        <div id="table4" class="table-container hidden">
+          <table>
+            <tr>
+              <th>×</th>
+              <th>5x</th>
+              <th>+7y</th>
+            </tr>
+            <tr>
+              <th>5x</th>
+              <td>25x<sup>2</sup></td>
+              <td>+35xy</td>
+            </tr>
+            <tr>
+              <th>-7y</th>
+              <td>-35xy</td>
+              <td>-49y<sup>2</sup></td>
+            </tr>
+          </table>
+          <p class="sum">Suma: <code>25x<sup>2</sup> + 35xy - 35xy - 49y<sup>2</sup> = 25x<sup>2</sup> - 49y<sup>2</sup></code></p>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- NUEVA ENTRADA: FACTORIZACIÓN I -->
+      <!-- ========================================== -->
+      <hr style="border: 1px solid #2d3748; margin: 60px 0;" id="factorizacion">
+      
+      <h1>Factorización I</h1>
+      
+      <p class="intro">En esta entrada documentaremos los primeros casos de factorización como el proceso inverso de los productos notables, para consolidar la relación entre multiplicar y factorizar.</p>
+
+      <!-- 1. Factorización con Término Común -->
+      <section class="product-section">
+        <h2>1. Factorización por Término Común (Trinomio de la forma x² + bx + c)</h2>
+        <div class="rule">
+          <strong>Cómo reconocerlo:</strong> Es un trinomio donde el primer término es una variable al cuadrado (con coeficiente 1), el segundo tiene la misma variable sin exponente, y el tercero es un número independiente.
+          <br><br>
+          <strong>Procedimiento:</strong> Abrimos dos paréntesis. En ambos colocamos la raíz cuadrada del primer término (el término común). Después, buscamos dos números que multiplicados nos den el tercer término, y que sumados o restados nos den el coeficiente del segundo término.
+        </div>
+        <div class="example">
+          <strong>Ejemplo resuelto:</strong> <code>x<sup>2</sup> + 8x + 15</code>
+          <ol>
+            <li>Raíz del primer término: <code>x</code>. Abrimos paréntesis: <code>(x &nbsp;&nbsp;&nbsp;)(x &nbsp;&nbsp;&nbsp;)</code></li>
+            <li>Buscamos números que multiplicados den 15 y sumados den 8.</li>
+            <li>Los números son 5 y 3 (porque 5×3 = 15 y 5+3 = 8).</li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>(x + 5)(x + 3)</code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('comp1', this)">Ver comprobación</button>
+        <div id="comp1" class="table-container hidden">
+          <p>Multiplicamos de regreso usando la propiedad distributiva:</p>
+          <p><code>(x + 5)(x + 3) = (x)(x) + (x)(3) + (5)(x) + (5)(3)</code></p>
+          <p><code>= x<sup>2</sup> + 3x + 5x + 15</code></p>
+          <p class="sum"><code>= x<sup>2</sup> + 8x + 15</code> (El resultado es el trinomio original)</p>
+        </div>
+      </section>
+
+      <!-- 2. Trinomio Cuadrado Perfecto -->
+      <section class="product-section">
+        <h2>2. Trinomio Cuadrado Perfecto (TCP)</h2>
+        <div class="rule">
+          <strong>Cómo reconocerlo:</strong> Debe tener tres términos. El primero y el último deben ser positivos y tener raíz cuadrada exacta. Además, el término de en medio debe ser exactamente el doble de multiplicar esas dos raíces.
+          <br><br>
+          <strong>Procedimiento:</strong> Le sacamos la raíz cuadrada al primer y al tercer término. Escribimos ambas raíces dentro de un paréntesis, separadas por el signo que tenga el segundo término, y finalmente elevamos todo ese paréntesis al cuadrado.
+        </div>
+        <div class="example">
+          <strong>Ejemplo resuelto:</strong> <code>4x<sup>2</sup> - 20x + 25</code>
+          <ol>
+            <li>Raíz del primer término: <code>√(4x<sup>2</sup>) = 2x</code></li>
+            <li>Raíz del tercer término: <code>√(25) = 5</code></li>
+            <li>Verificamos el de en medio: <code>2(2x)(5) = 20x</code> (¡Sí cumple!).</li>
+            <li>Tomamos el signo del medio (-) y elevamos al cuadrado.</li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>(2x - 5)<sup>2</sup></code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('comp2', this)">Ver comprobación</button>
+        <div id="comp2" class="table-container hidden">
+          <p>Multiplicamos el binomio por sí mismo:</p>
+          <p><code>(2x - 5)(2x - 5) = (2x)(2x) + (2x)(-5) + (-5)(2x) + (-5)(-5)</code></p>
+          <p><code>= 4x<sup>2</sup> - 10x - 10x + 25</code></p>
+          <p class="sum"><code>= 4x<sup>2</sup> - 20x + 25</code> (El resultado es el TCP original)</p>
+        </div>
+      </section>
+
+      <!-- 3. Diferencia de Cuadrados -->
+      <section class="product-section">
+        <h2>3. Diferencia de Cuadrados</h2>
+        <div class="rule">
+          <strong>Cómo reconocerlo:</strong> Solo son dos términos (es un binomio). Siempre hay un signo de resta entre ellos, y ambos términos tienen raíz cuadrada exacta.
+          <br><br>
+          <strong>Procedimiento:</strong> Obtenemos la raíz cuadrada de cada uno de los dos términos. Abrimos dos paréntesis; en uno ponemos la suma de estas raíces y en el otro ponemos la resta (formando binomios conjugados).
+        </div>
+        <div class="example">
+          <strong>Ejemplo resuelto:</strong> <code>16m<sup>2</sup> - 81</code>
+          <ol>
+            <li>Raíz del primer término: <code>√(16m<sup>2</sup>) = 4m</code></li>
+            <li>Raíz del segundo término: <code>√(81) = 9</code></li>
+            <li>Formamos un binomio sumando y otro restando.</li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>(4m + 9)(4m - 9)</code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('comp3', this)">Ver comprobación</button>
+        <div id="comp3" class="table-container hidden">
+          <p>Multiplicamos los binomios conjugados de regreso:</p>
+          <p><code>(4m + 9)(4m - 9) = (4m)(4m) + (4m)(-9) + (9)(4m) + (9)(-9)</code></p>
+          <p><code>= 16m<sup>2</sup> - 36m + 36m - 81</code></p>
+          <p class="sum"><code>= 16m<sup>2</sup> - 81</code> (Los términos del medio se cancelan)</p>
+        </div>
+      </section>
+
+      <!-- Sección: Ida y Regreso -->
+      <section class="product-section" style="border-left: 5px solid #f6ad55;">
+        <h2>Ida y regreso</h2>
+        <p>Relación entre los casos de factorización y los productos notables:</p>
+        <ul style="background-color: #1a202c; padding: 25px 25px 25px 45px; border-radius: 6px; font-size: 1.1em; line-height: 1.8;">
+          <li>
+            <strong>Ida:</strong> Al multiplicar <em>Binomios Conjugados</em> obtenemos una <strong>Diferencia de Cuadrados</strong>.<br>
+            <strong>Regreso:</strong> Al factorizar una <strong>Diferencia de Cuadrados</strong> volvemos a los <em>Binomios Conjugados</em>.
+          </li>
+          <li style="margin-top: 15px;">
+            <strong>Ida:</strong> Al desarrollar un <em>Binomio al Cuadrado</em> obtenemos un <strong>Trinomio Cuadrado Perfecto (TCP)</strong>.<br>
+            <strong>Regreso:</strong> Al factorizar un <strong>TCP</strong> volvemos al <em>Binomio al Cuadrado</em>.
+          </li>
+          <li style="margin-top: 15px;">
+            <strong>Ida:</strong> Al multiplicar <em>Binomios con Término Común</em> obtenemos un <strong>Trinomio de la forma x² + bx + c</strong>.<br>
+            <strong>Regreso:</strong> Al factorizar este <strong>Trinomio</strong> volvemos a los <em>Binomios con Término Común</em>.
+          </li>
+        </ul>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- NUEVA ENTRADA: FACTORIZACIÓN II -->
+      <!-- ========================================== -->
+      <hr style="border: 1px solid #2d3748; margin: 60px 0;" id="factorizacion2">
+      
+      <h1>Factorización II</h1>
+      
+      <p class="intro">En esta entrada completaremos la documentación de los casos de factorización e incluiremos una estrategia paso a paso para identificar qué método aplicar ante cualquier polinomio.</p>
+
+      <!-- 1. Suma y diferencia de cubos -->
+      <section class="product-section">
+        <h2>1. Suma y Diferencia de Cubos</h2>
+        <div class="rule">
+          <strong>Cómo reconocerlo:</strong> Es un binomio (dos términos) separados por un signo de suma o resta, donde ambos términos tienen raíz cúbica exacta.
+          <br><br>
+          <strong>Procedimiento:</strong> Primero extraemos la raíz cúbica de ambos términos. Formamos un binomio corto con estas raíces y el mismo signo original. Luego, lo multiplicamos por un trinomio formado por: el cuadrado de la primera raíz, el signo contrario seguido del producto de ambas raíces, y finalmente el cuadrado de la segunda raíz siempre sumando.
+        </div>
+        <div class="example">
+          <strong>Ejemplo resuelto:</strong> <code>8x<sup>3</sup> + 27</code>
+          <ol>
+            <li>Raíz cúbica del primero: <code>∛(8x<sup>3</sup>) = 2x</code></li>
+            <li>Raíz cúbica del segundo: <code>∛(27) = 3</code></li>
+            <li>Binomio corto: <code>(2x + 3)</code></li>
+            <li>Trinomio largo: <code>(2x)<sup>2</sup> - (2x)(3) + (3)<sup>2</sup> = 4x<sup>2</sup> - 6x + 9</code></li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>(2x + 3)(4x<sup>2</sup> - 6x + 9)</code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('comp_cubos', this)">Ver comprobación</button>
+        <div id="comp_cubos" class="table-container hidden">
+          <p>Multiplicamos los polinomios usando la propiedad distributiva:</p>
+          <p><code>(2x)(4x<sup>2</sup> - 6x + 9) + (3)(4x<sup>2</sup> - 6x + 9)</code></p>
+          <p><code>= 8x<sup>3</sup> - 12x<sup>2</sup> + 18x + 12x<sup>2</sup> - 18x + 27</code></p>
+          <p class="sum"><code>= 8x<sup>3</sup> + 27</code> (Los términos intermedios se cancelan)</p>
+        </div>
+      </section>
+
+      <!-- 2. Trinomios x2 + bx + c -->
+      <section class="product-section">
+        <h2>2. Trinomios de la forma x² + bx + c</h2>
+        <div class="rule">
+          <strong>Cómo reconocerlo:</strong> Es un trinomio cuyo primer término es una variable elevada al cuadrado con coeficiente 1, un término lineal y un término independiente.
+          <br><br>
+          <strong>Procedimiento:</strong> Se abren dos factores binomios cuyo primer término es la raíz de <code>x²</code>. Luego se buscan dos números que multiplicados den el término independiente (c) y que sumados o restados den el coeficiente del término lineal (b).
+        </div>
+        <div class="example">
+          <strong>Ejemplo resuelto:</strong> <code>y<sup>2</sup> - 9y + 14</code>
+          <ol>
+            <li>Raíz del primer término: <code>y</code>. Paréntesis: <code>(y &nbsp;&nbsp;&nbsp;)(y &nbsp;&nbsp;&nbsp;)</code></li>
+            <li>Buscamos dos números que multiplicados den +14 y sumados den -9.</li>
+            <li>Los números son -7 y -2.</li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>(y - 7)(y - 2)</code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('comp_x2', this)">Ver comprobación</button>
+        <div id="comp_x2" class="table-container hidden">
+          <p>Multiplicamos de regreso:</p>
+          <p><code>(y - 7)(y - 2) = y<sup>2</sup> - 2y - 7y + 14</code></p>
+          <p class="sum"><code>= y<sup>2</sup> - 9y + 14</code></p>
+        </div>
+      </section>
+
+      <!-- 3. Trinomios ax2 + bx + c (Aspa Simple) -->
+      <section class="product-section">
+        <h2>3. Trinomios de la forma ax² + bx + c (Aspa Simple)</h2>
+        <div class="rule">
+          <strong>Cómo reconocerlo:</strong> Es un trinomio donde el coeficiente del término al cuadrado es diferente de 1.
+          <br><br>
+          <strong>Procedimiento (Aspa simple):</strong> Descomponemos el primer término en dos factores y el tercer término en otros dos factores. Multiplicamos de forma cruzada (en "aspa") y sumamos los resultados; esta suma debe ser igual al término central. Si coincide, agrupamos los factores en forma horizontal para el resultado final.
+        </div>
+        <div class="example">
+          <strong>Ejemplo resuelto:</strong> <code>3x<sup>2</sup> + 14x + 8</code>
+          <ol>
+            <li>Descomponemos <code>3x<sup>2</sup></code> en <code>3x</code> y <code>x</code>.</li>
+            <li>Descomponemos <code>8</code> en <code>2</code> y <code>4</code>.</li>
+            <li>Multiplicamos cruzado: <code>(3x)(4) = 12x</code> y <code>(x)(2) = 2x</code>.</li>
+            <li>Sumamos: <code>12x + 2x = 14x</code> (Coincide con el término central).</li>
+            <li>Tomamos los factores horizontalmente: <code>(3x + 2)</code> y <code>(x + 4)</code>.</li>
+          </ol>
+          <p><strong>Resultado final:</strong> <code>(3x + 2)(x + 4)</code></p>
+        </div>
+        
+        <button class="toggle-btn" onclick="toggleTable('comp_ax2', this)">Ver comprobación</button>
+        <div id="comp_ax2" class="table-container hidden">
+          <p>Multiplicamos de regreso:</p>
+          <p><code>(3x + 2)(x + 4) = 3x(x) + 3x(4) + 2(x) + 2(4)</code></p>
+          <p><code>= 3x<sup>2</sup> + 12x + 2x + 8</code></p>
+          <p class="sum"><code>= 3x<sup>2</sup> + 14x + 8</code></p>
+        </div>
+      </section>
+
+      <!-- 4. Estrategia de Factorización -->
+      <section class="product-section" style="border-left: 5px solid #68d391;">
+        <h2>Estrategia de factorización</h2>
+        <p>Para decidir qué método aplicar ante cualquier polinomio, sigue estos pasos analizando el número de términos:</p>
+        <ul style="background-color: #1a202c; padding: 25px 25px 25px 45px; border-radius: 6px; font-size: 1.1em; line-height: 1.8;">
+          <li>
+            <strong>Paso 0 (Siempre aplica):</strong> Revisa si existe un <em>Factor Común</em> numérico o literal en todos los términos y extráelo primero.
+          </li>
+          <li>
+            <strong>Si son 2 términos (Binomio):</strong>
+            <ul>
+              <li>Si se están restando y tienen raíz cuadrada: <em>Diferencia de Cuadrados</em>.</li>
+              <li>Si se suman o restan y tienen raíz cúbica: <em>Suma o Diferencia de Cubos</em>.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Si son 3 términos (Trinomio):</strong>
+            <ul>
+              <li>Revisa si el 1° y 3° término tienen raíz cuadrada y el centro es el doble producto: <em>Trinomio Cuadrado Perfecto (TCP)</em>.</li>
+              <li>Si empieza con x² (coeficiente 1): <em>Trinomio de la forma x² + bx + c</em>.</li>
+              <li>Si empieza con un número distinto de 1: <em>Trinomio de la forma ax² + bx + c (Aspa Simple)</em>.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Si son 4 o más términos:</strong> Agrupa los términos de dos en dos o tres en tres e intenta hacer <em>Factorización por Agrupación</em>.
+          </li>
+        </ul>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- NUEVA ENTRADA: ECUACIONES DE PRIMER GRADO -->
+      <!-- ========================================== -->
+      <hr style="border: 1px solid #2d3748; margin: 60px 0;" id="ecuaciones">
+      
+      <h1>Ecuaciones de Primer Grado</h1>
+      
+      <p class="intro">En esta entrada documentaremos el procedimiento general para resolver cualquier ecuación de primer grado, presentaremos ejemplos prácticos de diferentes tipos y finalizaremos con el planteamiento de un problema de la vida real (enfocado al software).</p>
+
+      <!-- Procedimiento General -->
+      <section class="product-section">
+        <h2>Procedimiento General</h2>
+        <div class="rule">
+          <strong>Pasos para resolver cualquier ecuación de primer grado:</strong>
+          <ol>
+            <li><strong>Eliminar signos de agrupación:</strong> Resolver las multiplicaciones para suprimir paréntesis o corchetes.</li>
+            <li><strong>Eliminar denominadores:</strong> Si es fraccionaria, multiplicar todos los términos por el Mínimo Común Múltiplo (MCM).</li>
+            <li><strong>Transposición de términos:</strong> Agrupar en un lado del signo igual todos los términos con la incógnita (x) y en el otro lado los términos independientes (cambiando su signo al cruzar).</li>
+            <li><strong>Reducción:</strong> Sumar o restar los términos semejantes en ambos lados para llegar a la forma <code>ax = b</code>.</li>
+            <li><strong>Despeje:</strong> Dividir ambos lados entre el coeficiente que acompaña a la incógnita.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Ejemplos Resueltos -->
+      <section class="product-section">
+        <h2>Ejemplos Resueltos por Tipo</h2>
+
+        <!-- 1. Enteras -->
+        <h3 style="color: #63b3ed;">1. Ecuaciones Enteras</h3>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>5x - 8 = 2x + 7</code>
+          <ol>
+            <li>Agrupamos las incógnitas a la izquierda: <code>5x - 2x = 7 + 8</code></li>
+            <li>Reducimos términos: <code>3x = 15</code></li>
+            <li>Despejamos: <code>x = 15 / 3</code> ➔ <strong>x = 5</strong></li>
+          </ol>
+        </div>
+        <button class="toggle-btn" onclick="toggleTable('comp_eq1', this)">Ver comprobación</button>
+        <div id="comp_eq1" class="table-container hidden">
+          <p>Sustituimos <code>x = 5</code> en la ecuación original:</p>
+          <p><code>5(5) - 8 = 2(5) + 7</code></p>
+          <p><code>25 - 8 = 10 + 7</code></p>
+          <p class="sum"><code>17 = 17</code> (Cumple la igualdad)</p>
+        </div>
+
+        <hr style="border: 1px dashed #4a5568; margin: 30px 0;">
+
+        <!-- 2. Fraccionarias -->
+        <h3 style="color: #63b3ed;">2. Ecuaciones Fraccionarias</h3>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>x/2 + x/3 = 10</code>
+          <ol>
+            <li>Multiplicamos todo por el MCM (6): <code>6(x/2) + 6(x/3) = 6(10)</code></li>
+            <li>Simplificamos: <code>3x + 2x = 60</code></li>
+            <li>Reducimos: <code>5x = 60</code></li>
+            <li>Despejamos: <code>x = 60 / 5</code> ➔ <strong>x = 12</strong></li>
+          </ol>
+        </div>
+        <button class="toggle-btn" onclick="toggleTable('comp_eq2', this)">Ver comprobación</button>
+        <div id="comp_eq2" class="table-container hidden">
+          <p>Sustituimos <code>x = 12</code> en la original:</p>
+          <p><code>12/2 + 12/3 = 10</code></p>
+          <p><code>6 + 4 = 10</code></p>
+          <p class="sum"><code>10 = 10</code> (Cumple la igualdad)</p>
+        </div>
+
+        <hr style="border: 1px dashed #4a5568; margin: 30px 0;">
+
+        <!-- 3. Con Signos de Agrupación -->
+        <h3 style="color: #63b3ed;">3. Con Signos de Agrupación</h3>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>4(x - 2) - 2(x + 1) = 8</code>
+          <ol>
+            <li>Multiplicamos para quitar paréntesis: <code>4x - 8 - 2x - 2 = 8</code></li>
+            <li>Reducimos el lado izquierdo: <code>2x - 10 = 8</code></li>
+            <li>Transponemos el -10: <code>2x = 8 + 10</code> ➔ <code>2x = 18</code></li>
+            <li>Despejamos: <code>x = 18 / 2</code> ➔ <strong>x = 9</strong></li>
+          </ol>
+        </div>
+        <button class="toggle-btn" onclick="toggleTable('comp_eq3', this)">Ver comprobación</button>
+        <div id="comp_eq3" class="table-container hidden">
+          <p>Sustituimos <code>x = 9</code> en la original:</p>
+          <p><code>4(9 - 2) - 2(9 + 1) = 8</code></p>
+          <p><code>4(7) - 2(10) = 8</code></p>
+          <p><code>28 - 20 = 8</code></p>
+          <p class="sum"><code>8 = 8</code> (Cumple la igualdad)</p>
+        </div>
+
+        <hr style="border: 1px dashed #4a5568; margin: 30px 0;">
+
+        <!-- 4. Con Literales -->
+        <h3 style="color: #63b3ed;">4. Ecuaciones con Literales</h3>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>ax + b = cx + d</code>
+          <ol>
+            <li>Transponemos términos con x a la izquierda: <code>ax - cx = d - b</code></li>
+            <li>Factorizamos x (factor común): <code>x(a - c) = d - b</code></li>
+            <li>Despejamos x: <strong>x = (d - b) / (a - c)</strong></li>
+          </ol>
+        </div>
+        <button class="toggle-btn" onclick="toggleTable('comp_eq4', this)">Ver comprobación</button>
+        <div id="comp_eq4" class="table-container hidden">
+          <p>Sustituimos <code>x</code> en la ecuación original:</p>
+          <p><code>a[(d - b) / (a - c)] + b = c[(d - b) / (a - c)] + d</code></p>
+          <p>Al desarrollar y buscar común denominador en ambos lados, se llega a:</p>
+          <p class="sum"><code>(ad - bc) / (a - c) = (ad - bc) / (a - c)</code> (Identidad comprobada)</p>
+        </div>
+      </section>
+
+      <!-- Problema de Planteamiento (Inventado) -->
+      <section class="product-section" style="border-left: 5px solid #f6ad55;">
+        <h2>Problema de Planteamiento (Software)</h2>
+        <div class="rule">
+          <strong>Enunciado:</strong> Un desarrollador web freelance cobra una tarifa fija de instalación de $500 pesos, más $200 pesos por cada hora de programación invertida. Si al entregar una página web cobró un total de $3,500 pesos, ¿cuántas horas programó?
+        </div>
+        <div class="example">
+          <strong>Solución con los 5 pasos:</strong>
+          <ol>
+            <li><strong>Incógnita:</strong> <code>x</code> = Cantidad de horas programadas.</li>
+            <li><strong>Traducción:</strong> Instalación = 500, Costo por hora = 200x, Total = 3500.</li>
+            <li><strong>Ecuación:</strong> <code>200x + 500 = 3500</code></li>
+            <li><strong>Solución:</strong> 
+              <br><code>200x = 3500 - 500</code>
+              <br><code>200x = 3000</code>
+              <br><code>x = 3000 / 200</code> ➔ <strong>x = 15</strong>
+            </li>
+            <li><strong>Validación contra el enunciado:</strong> Si el desarrollador trabajó 15 horas, cobró 15 * $200 = $3,000 pesos por programación. Si le sumamos los $500 pesos de la tarifa de instalación, obtenemos los $3,500 pesos finales, lo cual valida el escenario del problema.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- NUEVA ENTRADA: MATRICES I -->
+      <!-- ========================================== -->
+      <hr style="border: 1px solid #2d3748; margin: 60px 0;" id="matrices1">
+
+      <h1>Matrices I: Conceptos y Operaciones Básicas</h1>
+
+      <p class="intro">Cuando empezamos a trabajar con varios datos o sistemas de ecuaciones al mismo tiempo, acomodar los números en orden se vuelve clave. Ahí es donde entran las matrices: básicamente son arreglos rectangulares de números, símbolos o expresiones organizados en filas (horizontales) y columnas (verticales).</p>
+
+      <section class="product-section">
+        <h2>Notación y Orden de una Matriz</h2>
+        <div class="rule">
+          <strong>Definición:</strong> Por costumbre, las nombramos con letras mayúsculas como <code>A</code>, <code>B</code> o <code>C</code>, y encerramos sus valores entre corchetes o paréntesis. Al tamaño de una matriz se le llama <strong>orden</strong> y se indica como <code>m × n</code>, donde <code>m</code> es la cantidad de filas y <code>n</code> la de columnas.
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>A = [[1, 2, 3], [4, 5, 6]]</code>
+          <p class="sum">Como tiene 2 filas y 3 columnas, decimos que es una matriz de orden <code>2 × 3</code>.</p>
+        </div>
+      </section>
+
+      <!-- 1. Tipos de Matrices -->
+      <section class="product-section">
+        <h2>1. Tipos de Matrices</h2>
+        <div class="rule">
+          Dependiendo de su forma o de los números que contienen, las matrices reciben nombres específicos que nos ayudan a identificarlas rápido:
+        </div>
+        <ul style="background-color: #1a202c; padding: 25px 25px 25px 45px; border-radius: 6px; line-height: 1.8;">
+          <li><strong>Matriz fila:</strong> Cuenta únicamente con una fila.</li>
+          <li><strong>Matriz columna:</strong> Cuenta únicamente con una columna.</li>
+          <li><strong>Matriz rectangular:</strong> Su número de filas es distinto al de columnas.</li>
+          <li><strong>Matriz cuadrada:</strong> Tiene exactamente la misma cantidad de filas y de columnas.</li>
+          <li><strong>Matriz nula:</strong> Todos sus elementos valen cero.</li>
+          <li><strong>Matriz diagonal:</strong> Es cuadrada y todos los números fuera de su diagonal principal son cero.</li>
+          <li><strong>Matriz identidad:</strong> Es una matriz cuadrada con puros unos en la diagonal principal y ceros en todo lo demás.</li>
+          <li><strong>Matriz triangular superior:</strong> Todos los elementos por debajo de la diagonal principal son cero.</li>
+          <li><strong>Matriz triangular inferior:</strong> Todos los elementos por encima de la diagonal principal son cero.</li>
+          <li><strong>Matriz simétrica:</strong> Al intercambiar sus filas por columnas queda exactamente igual que la original.</li>
+        </ul>
+        <div class="example" style="margin-top: 20px;">
+          <strong>Ejemplo de matriz identidad (2 × 2):</strong> <code>I = [[1, 0], [0, 1]]</code>
+        </div>
+      </section>
+
+      <!-- 2. Suma de Matrices -->
+      <section class="product-section">
+        <h2>2. Suma de Matrices</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Sumar matrices es bastante directo: solo tenemos que sumar cada elemento con el que ocupa exactamente la misma posición en la otra matriz. Eso sí, para poder sumarlas, ambas matrices deben tener exactamente el mismo orden.
+        </div>
+        <div class="example">
+          <strong>Matrices a sumar:</strong> <code>A = [[1, 2], [3, 4]]</code> y <code>B = [[5, 6], [7, 8]]</code>
+          <ol>
+            <li>Sumamos posición por posición: <code>A + B = [[1 + 5, 2 + 6], [3 + 7, 4 + 8]]</code></li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>A + B = [[6, 8], [10, 12]]</code></p>
+        </div>
+      </section>
+
+      <!-- 3. Resta de Matrices -->
+      <section class="product-section">
+        <h2>3. Resta de Matrices</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Funciona igual que la suma, pero restando los elementos que están en la misma posición. Nuevamente, es indispensable que las dos matrices tengan las mismas dimensiones.
+        </div>
+        <div class="example">
+          <strong>Matrices a restar:</strong> <code>A = [[8, 6], [5, 9]]</code> y <code>B = [[3, 2], [1, 4]]</code>
+          <ol>
+            <li>Restamos elemento con elemento: <code>A - B = [[8 - 3, 6 - 2], [5 - 1, 9 - 4]]</code></li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>A - B = [[5, 4], [4, 5]]</code></p>
+        </div>
+      </section>
+
+      <!-- 4. Multiplicación por un Escalar -->
+      <section class="product-section">
+        <h2>4. Multiplicación por un Escalar</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Cuando multiplicamos una matriz por un número real cualquiera (al que llamamos escalar), simplemente multiplicamos cada uno de los elementos de la matriz por ese número. El tamaño de la matriz no cambia.
+        </div>
+        <div class="example">
+          <strong>Datos:</strong> <code>A = [[1, 2], [3, 4]]</code> y el escalar <code>k = 3</code>
+          <ol>
+            <li>Multiplicamos cada entrada por 3: <code>3A = [[3(1), 3(2)], [3(3), 3(4)]]</code></li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>3A = [[3, 6], [9, 12]]</code></p>
+        </div>
+      </section>
+
+      <!-- 5. Multiplicación de Matrices -->
+      <section class="product-section">
+        <h2>5. Multiplicación de Matrices</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Aquí cambia un poco la dinámica: no se multiplica posición por posición, sino que tomamos cada fila de la primera matriz y la multiplicamos por cada columna de la segunda, sumando los productos obtenidos. Para que esta operación se pueda hacer, el número de columnas de la primera matriz debe coincidir con el número de filas de la segunda.
+        </div>
+        <div class="example">
+          <strong>Matrices a multiplicar:</strong> <code>A = [[1, 2], [3, 4]]</code> y <code>B = [[5, 6], [7, 8]]</code>
+          <ol>
+            <li>Para el primer elemento (fila 1 × columna 1): <code>(1 × 5) + (2 × 7) = 5 + 14 = 19</code></li>
+            <li>Para la fila 1 × columna 2: <code>(1 × 6) + (2 × 8) = 6 + 16 = 22</code></li>
+            <li>Para la fila 2 × columna 1: <code>(3 × 5) + (4 × 7) = 15 + 28 = 43</code></li>
+            <li>Para la fila 2 × columna 2: <code>(3 × 6) + (4 × 8) = 18 + 32 = 50</code></li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>AB = [[19, 22], [43, 50]]</code></p>
+          <p><strong>Ojo con esto:</strong> En matrices, el orden de los factores sí altera el producto; es decir, casi nunca se cumple que <code>AB</code> sea igual a <code>BA</code>.</p>
+        </div>
+      </section>
+
+      <!-- 6. Matriz Transpuesta -->
+      <section class="product-section">
+        <h2>6. Matriz Transpuesta</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Sacar la transpuesta de una matriz (que escribimos como <code>A<sup>T</sup></code>) consiste simplemente en voltearla: lo que antes eran filas ahora pasan a ser columnas, y viceversa.
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>A = [[1, 2, 3], [4, 5, 6]]</code>
+          <ol>
+            <li>Pasamos la primera fila a ser la primera columna, y la segunda fila a ser la segunda columna.</li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>A<sup>T</sup> = [[1, 4], [2, 5], [3, 6]]</code> (Si la original era de orden 2 × 3, su transpuesta queda de orden 3 × 2)</p>
+        </div>
+      </section>
+
+      <!-- 7. Matriz Inversa de 2 x 2 -->
+      <section class="product-section">
+        <h2>7. Matriz Inversa de 2 × 2</h2>
+        <div class="rule">
+          <strong>Regla:</strong> La matriz inversa de A (escrita como <code>A<sup>-1</sup></code>) es aquella que, al multiplicarse por la original, nos devuelve la matriz identidad. Para una matriz de 2 × 2 de la forma <code>A = [[a, b], [c, d]]</code>, usamos la fórmula: <code>A<sup>-1</sup> = (1 / (ad - bc)) × [[d, -b], [-c, a]]</code>. Esto solo se puede hacer si el determinante <code>(ad - bc)</code> es distinto de cero; si da cero, la matriz no tiene inversa.
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>A = [[2, 1], [3, 2]]</code>
+          <ol>
+            <li>Calculamos primero el determinante: <code>det(A) = (2 × 2) - (1 × 3) = 4 - 3 = 1</code></li>
+            <li>Como es diferente de cero, aplicamos la fórmula intercambiando <code>a</code> y <code>d</code>, y cambiando el signo a <code>b</code> y <code>c</code>.</li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>A<sup>-1</sup> = [[2, -1], [-3, 2]]</code></p>
+        </div>
+      </section>
+
+      <!-- Conclusión Matrices I -->
+      <section class="product-section" style="border-left: 5px solid #68d391;">
+        <h2>Conclusión</h2>
+        <p>Dominar estas operaciones básicas nos da la base para todo lo que sigue en álgebra lineal, como calcular determinantes y resolver sistemas de ecuaciones completos de forma ordenada.</p>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- NUEVA ENTRADA: MATRICES II -->
+      <!-- ========================================== -->
+      <hr style="border: 1px solid #2d3748; margin: 60px 0;" id="matrices2">
+
+      <h1>Matrices II: Determinantes y Cofactores</h1>
+
+      <p class="intro">El determinante es un único número real que asociamos a cualquier matriz cuadrada, y se suele escribir como <code>det(A)</code> o <code>|A|</code>. Aunque parezca solo un número más, nos da información muy útil: por ejemplo, nos dice de inmediato si una matriz tiene inversa o no (si el determinante sale cero, no es invertible).</p>
+
+      <!-- 1. Determinante 2 x 2 -->
+      <section class="product-section">
+        <h2>1. Determinante de una Matriz 2 × 2</h2>
+        <div class="rule">
+          <strong>Regla:</strong> En matrices de 2 × 2 el cálculo es muy rápido. Solo multiplicamos los elementos de la diagonal principal y le restamos el producto de la diagonal secundaria. Para una matriz <code>A = [[a, b], [c, d]]</code>: <code>det(A) = ad - bc</code>
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>A = [[4, 2], [3, 5]]</code>
+          <ol>
+            <li>Multiplicamos la diagonal principal: <code>4 × 5 = 20</code></li>
+            <li>Multiplicamos la diagonal secundaria: <code>2 × 3 = 6</code></li>
+            <li>Restamos ambos resultados: <code>det(A) = 20 - 6</code></li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>det(A) = 14</code></p>
+        </div>
+      </section>
+
+      <!-- 2. Determinante 3 x 3: Regla de Sarrus -->
+      <section class="product-section">
+        <h2>2. Determinante 3 × 3: Regla de Sarrus</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Cuando la matriz es de tercer orden (3 × 3), una forma muy práctica de sacar su determinante es la regla de Sarrus. Consiste en sumar los productos de las tres diagonales que bajan de izquierda a derecha, y restar los productos de las tres diagonales que suben. Para <code>A = [[a, b, c], [d, e, f], [g, h, i]]</code>: <code>det(A) = aei + bfg + cdh - ceg - bdi - afh</code>
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>A = [[1, 2, 3], [0, 4, 5], [1, 0, 6]]</code>
+          <ol>
+            <li>Diagonales descendentes: <code>(1 × 4 × 6) + (2 × 5 × 1) + (3 × 0 × 0) = 24 + 10 + 0 = 34</code></li>
+            <li>Diagonales ascendentes: <code>(3 × 4 × 1) + (2 × 0 × 6) + (1 × 5 × 0) = 12 + 0 + 0 = 12</code></li>
+            <li>Restamos el segundo resultado del primero: <code>det(A) = 34 - 12</code></li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>det(A) = 22</code></p>
+          <p><strong>Nota:</strong> La regla de Sarrus funciona únicamente para matrices de 3 × 3; para matrices más grandes necesitamos cofactores.</p>
+        </div>
+      </section>
+
+      <!-- 3. Menores y Cofactores -->
+      <section class="product-section">
+        <h2>3. Menores y Cofactores</h2>
+        <div class="rule">
+          Para trabajar con matrices de cualquier tamaño, primero necesitamos entender dos conceptos que van de la mano:
+          <ul style="margin-top: 10px;">
+            <li><strong>Menor (M<sub>ij</sub>):</strong> Es el determinante de la submatriz que queda cuando tapamos (eliminamos) la fila <code>i</code> y la columna <code>j</code> del elemento seleccionado.</li>
+            <li><strong>Cofactor (C<sub>ij</sub>):</strong> Es ese mismo menor, pero multiplicado por un signo que depende de la posición del elemento, siguiendo la fórmula <code>C<sub>ij</sub> = (-1)<sup>i+j</sup> × M<sub>ij</sub></code>.</li>
+          </ul>
+          <p style="margin-top: 10px;">En una matriz de 3 × 3, ese patrón de signos se ve así: <code>[[+, -, +], [-, +, -], [+, -, +]]</code></p>
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> Tomando la matriz <code>A = [[1, 2, 3], [0, 4, 5], [1, 0, 6]]</code>, calculemos <code>C<sub>11</sub></code>:
+          <ol>
+            <li>Eliminamos la fila 1 y la columna 1, quedándonos la submatriz <code>[[4, 5], [0, 6]]</code>.</li>
+            <li>Calculamos su determinante: <code>M<sub>11</sub> = (4 × 6) - (5 × 0) = 24</code></li>
+            <li>Aplicamos el signo de la posición (1, 1): <code>C<sub>11</sub> = (-1)<sup>1+1</sup> × 24 = 24</code></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 4. Expansión por Cofactores -->
+      <section class="product-section">
+        <h2>4. Expansión por Cofactores (Orden n × n)</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Con los cofactores listos, podemos calcular el determinante de cualquier matriz cuadrada sin importar qué tan grande sea. Solo elegimos una fila o columna (de preferencia la que tenga más ceros para hacer menos cuentas), multiplicamos cada elemento por su cofactor y sumamos todo: <code>det(A) = a<sub>11</sub>C<sub>11</sub> + a<sub>12</sub>C<sub>12</sub> + ... + a<sub>1n</sub>C<sub>1n</sub></code>
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> Usando la misma matriz <code>A = [[1, 2, 3], [0, 4, 5], [1, 0, 6]]</code> y expandiendo por la primera fila:
+          <ol>
+            <li>Ya teníamos <code>C<sub>11</sub> = 24</code>.</li>
+            <li>Para <code>C<sub>12</sub></code>: tapamos fila 1 y columna 2, nos queda <code>[[0, 5], [1, 6]]</code>, así que <code>M<sub>12</sub> = (0)(6) - (5)(1) = -5</code>. Con el signo negativo de la posición (1, 2), <code>C<sub>12</sub> = -(-5) = 5</code>.</li>
+            <li>Para <code>C<sub>13</sub></code>: tapamos fila 1 y columna 3, nos queda <code>[[0, 4], [1, 0]]</code>, así que <code>M<sub>13</sub> = (0)(0) - (4)(1) = -4</code>. Con el signo positivo de la posición (1, 3), <code>C<sub>13</sub> = -4</code>.</li>
+            <li>Sumamos los productos: <code>det(A) = 1(24) + 2(5) + 3(-4) = 24 + 10 - 12</code></li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>det(A) = 22</code></p>
+        </div>
+      </section>
+
+      <!-- Conclusión Matrices II -->
+      <section class="product-section" style="border-left: 5px solid #68d391;">
+        <h2>Conclusión</h2>
+        <p>Tanto la regla de Sarrus como la expansión por cofactores nos permiten obtener determinantes con seguridad. Este cálculo será indispensable más adelante para encontrar inversas de matrices grandes y resolver sistemas con la regla de Cramer.</p>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- NUEVA ENTRADA: MATRICES III -->
+      <!-- ========================================== -->
+      <hr style="border: 1px solid #2d3748; margin: 60px 0;" id="matrices3">
+
+      <h1>Matrices III: Sistemas de Ecuaciones Lineales</h1>
+
+      <p class="intro">Un sistema de ecuaciones lineales es básicamente un grupo de dos o más ecuaciones que comparten las mismas incógnitas. Nuestro objetivo al resolverlo es encontrar los valores numéricos de esas variables que hacen que todas las ecuaciones se cumplan al mismo tiempo.</p>
+
+      <div class="example">
+        <strong>Ejemplo rápido:</strong> <code>x + y = 5</code> y <code>2x + y = 8</code>
+        <p class="sum">Aquí la solución es <code>x = 3</code> y <code>y = 2</code>, porque al sustituirlos en ambas ecuaciones las igualdades cuadran perfecto.</p>
+      </div>
+
+      <!-- 1. Representación Matricial -->
+      <section class="product-section">
+        <h2>1. Representación Matricial (AX = B)</h2>
+        <div class="rule">
+          Para no estar arrastrando las letras en cada paso, podemos pasar cualquier sistema de ecuaciones a forma de matrices con la expresión <code>AX = B</code>, donde:
+          <ul style="margin-top: 10px;">
+            <li><strong>A:</strong> Es la matriz que guarda los coeficientes de las incógnitas.</li>
+            <li><strong>X:</strong> Es la matriz columna con las incógnitas.</li>
+            <li><strong>B:</strong> Es la matriz columna con los resultados o términos independientes.</li>
+          </ul>
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> Para el sistema anterior (<code>x + y = 5</code>, <code>2x + y = 8</code>), nos queda así:
+          <p class="sum"><code>A = [[1, 1], [2, 1]]</code>, &nbsp;&nbsp; <code>X = [[x], [y]]</code>, &nbsp;&nbsp; <code>B = [[5], [8]]</code></p>
+        </div>
+      </section>
+
+      <!-- 2. Matriz Aumentada y Operaciones Elementales -->
+      <section class="product-section">
+        <h2>2. Matriz Aumentada y Operaciones Elementales</h2>
+        <div class="rule">
+          Todavía más práctico es juntar la matriz de coeficientes <code>A</code> y la columna de resultados <code>B</code> en una sola tabla llamada <strong>matriz aumentada</strong>, separándolas con una línea vertical:
+          <br><br>
+          <code>[1 1 | 5]</code><br>
+          <code>[2 1 | 8]</code>
+          <br><br>
+          Sobre esta matriz podemos aplicar tres operaciones elementales por filas sin alterar la solución del sistema:
+          <ul style="margin-top: 10px;">
+            <li><strong>Intercambiar filas:</strong> Cambiar de lugar dos filas cualesquiera.</li>
+            <li><strong>Multiplicar una fila:</strong> Multiplicar toda una fila por un número distinto de cero.</li>
+            <li><strong>Sumar múltiplos de filas:</strong> Sumarle a una fila el resultado de multiplicar otra fila por algún número.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. Método de Eliminación de Gauss -->
+      <section class="product-section">
+        <h2>3. Método de Eliminación de Gauss</h2>
+        <div class="rule">
+          <strong>Regla:</strong> El método de Gauss consiste en usar las operaciones por filas para dejar ceros debajo de la diagonal principal (lo que se conoce como forma escalonada). Una vez ahí, vamos despejando las variables de abajo hacia arriba (sustitución hacia atrás).
+        </div>
+        <div class="example">
+          <strong>Sistema a resolver:</strong> <code>x + y = 5</code> y <code>2x + y = 8</code>
+          <ol>
+            <li>Partimos de la matriz aumentada:<br><code>[1 1 | 5]</code><br><code>[2 1 | 8]</code></li>
+            <li>Eliminamos el 2 de la segunda fila haciendo <code>F2 = F2 - 2F1</code>:<br><code>[1 1 | 5]</code><br><code>[0 -1 | -2]</code></li>
+            <li>De la segunda fila leemos directamente que <code>-y = -2</code>, por lo que <strong>y = 2</strong>.</li>
+            <li>Sustituimos <code>y = 2</code> en la primera ecuación: <code>x + 2 = 5</code>, así que <strong>x = 3</strong>.</li>
+          </ol>
+        </div>
+
+        <button class="toggle-btn" onclick="toggleTable('comp_gauss', this)">Ver comprobación</button>
+        <div id="comp_gauss" class="table-container hidden">
+          <p>Sustituimos <code>x = 3</code> y <code>y = 2</code> en ambas ecuaciones:</p>
+          <p><code>3 + 2 = 5</code> y <code>2(3) + 2 = 8</code></p>
+          <p class="sum">Ambos lados cumplen, así que la solución <code>x = 3, y = 2</code> es correcta.</p>
+        </div>
+      </section>
+
+      <!-- 4. Método de Gauss-Jordan -->
+      <section class="product-section">
+        <h2>4. Método de Gauss-Jordan</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Gauss-Jordan lleva el proceso un paso más allá: en lugar de detenerse en la forma escalonada, busca dejar unos en la diagonal y ceros tanto abajo como arriba de cada uno (forma escalonada reducida). La ventaja es que al final no hay que despejar nada: las respuestas se leen directo.
+        </div>
+        <div class="example">
+          <strong>Usando el mismo sistema:</strong> <code>x + y = 5</code>, &nbsp; <code>2x + y = 8</code>
+          <ol>
+            <li>Aplicamos el mismo primer paso (<code>F2 = F2 - 2F1</code>):<br><code>[1 1 | 5]</code><br><code>[0 -1 | -2]</code></li>
+            <li>Convertimos el -1 en 1 multiplicando la fila 2 por -1:<br><code>[1 1 | 5]</code><br><code>[0 1 | 2]</code></li>
+            <li>Eliminamos el 1 que está arriba en la fila 1 haciendo <code>F1 = F1 - F2</code>:<br><code>[1 0 | 3]</code><br><code>[0 1 | 2]</code></li>
+          </ol>
+          <p class="sum"><strong>Resultado directo:</strong> <code>x = 3</code> y <code>y = 2</code>.</p>
+        </div>
+      </section>
+
+      <!-- 5. Gauss vs Gauss-Jordan -->
+      <section class="product-section" style="border-left: 5px solid #f6ad55;">
+        <h2>5. ¿Cuál conviene usar? (Gauss vs. Gauss-Jordan)</h2>
+        <ul style="background-color: #1a202c; padding: 25px 25px 25px 45px; border-radius: 6px; font-size: 1.05em; line-height: 1.8;">
+          <li><strong>Gauss:</strong> Requiere menos operaciones sobre la matriz porque solo limpia hacia abajo, y al final se resuelve con sustitución hacia atrás.</li>
+          <li><strong>Gauss-Jordan:</strong> Hace un par de pasos extra para limpiar también hacia arriba, pero te entrega el valor de cada incógnita listo en la última columna.</li>
+        </ul>
+      </section>
+
+      <!-- Conclusión Matrices III -->
+      <section class="product-section" style="border-left: 5px solid #68d391;">
+        <h2>Conclusión</h2>
+        <p>Pasar un sistema de ecuaciones a una matriz aumentada y aplicar Gauss o Gauss-Jordan evita enredos con las variables y nos da un camino mecánico y seguro para resolver sistemas de cualquier tamaño.</p>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- NUEVA ENTRADA: MATRICES IV -->
+      <!-- ========================================== -->
+      <hr style="border: 1px solid #2d3748; margin: 60px 0;" id="matrices4">
+
+      <h1>Matrices IV: Métodos Avanzados y Ecuaciones</h1>
+
+      <p class="intro">En esta última parte juntamos varias herramientas más avanzadas para resolver sistemas y ecuaciones: la matriz inversa para cualquier tamaño <code>n × n</code>, la regla de Cramer usando determinantes, el repaso de ecuaciones cuadráticas y las ecuaciones matriciales.</p>
+
+      <!-- 1. Matriz Inversa de Orden n x n -->
+      <section class="product-section">
+        <h2>1. Matriz Inversa de Orden n × n</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Cuando la matriz es de 3 × 3 o mayor, ya no basta la fórmula corta de 2 × 2. Aquí recurrimos al determinante y a la matriz adjunta: <code>A<sup>-1</sup> = (1 / det(A)) × adj(A)</code>
+          <ul style="margin-top: 10px;">
+            <li><strong>det(A):</strong> Es el determinante de la matriz original (recuerda que debe ser distinto de cero para que exista inversa).</li>
+            <li><strong>adj(A):</strong> Se construye sacando la matriz de cofactores de A y luego sacándole su transpuesta.</li>
+          </ul>
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>A = [[1, 2, 0], [0, 1, 0], [0, 0, 1]]</code>
+          <ol>
+            <li>Calculamos su determinante: <code>det(A) = 1</code>.</li>
+            <li>Obtenemos su matriz adjunta (transpuesta de los cofactores): <code>adj(A) = [[1, -2, 0], [0, 1, 0], [0, 0, 1]]</code>.</li>
+            <li>Dividimos entre <code>det(A) = 1</code>.</li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>A<sup>-1</sup> = [[1, -2, 0], [0, 1, 0], [0, 0, 1]]</code></p>
+        </div>
+      </section>
+
+      <!-- 2. Regla de Cramer -->
+      <section class="product-section">
+        <h2>2. Regla de Cramer</h2>
+        <div class="rule">
+          <strong>Regla:</strong> La regla de Cramer nos permite resolver sistemas cuadrados (mismo número de ecuaciones que de incógnitas) utilizando únicamente determinantes, siempre y cuando el determinante principal <code>D</code> sea diferente de cero.
+          <br><br>
+          Para un sistema de 2 × 2 (<code>a<sub>1</sub>x + b<sub>1</sub>y = c<sub>1</sub></code>, &nbsp; <code>a<sub>2</sub>x + b<sub>2</sub>y = c<sub>2</sub></code>):
+          <ol>
+            <li>Calculamos el determinante principal <code>D</code> con los coeficientes de <code>x</code> e <code>y</code>.</li>
+            <li>Calculamos <code>D<sub>x</sub></code> cambiando la columna de <code>x</code> por los términos independientes.</li>
+            <li>Calculamos <code>D<sub>y</sub></code> cambiando la columna de <code>y</code> por los términos independientes.</li>
+            <li>Finalmente dividimos: <code>x = D<sub>x</sub> / D</code> y <code>y = D<sub>y</sub> / D</code>.</li>
+          </ol>
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>x + y = 5</code> y <code>2x + y = 8</code>
+          <ol>
+            <li>Determinante principal: <code>D = (1 × 1) - (1 × 2) = -1</code></li>
+            <li>Determinante para x: <code>D<sub>x</sub> = (5 × 1) - (1 × 8) = -3</code></li>
+            <li>Determinante para y: <code>D<sub>y</sub> = (1 × 8) - (5 × 2) = -2</code></li>
+            <li>Dividimos cada uno entre D: <code>x = -3 / -1 = 3</code>, &nbsp; <code>y = -2 / -1 = 2</code></li>
+          </ol>
+          <p class="sum"><strong>Solución:</strong> <code>x = 3, y = 2</code></p>
+          <p>Para sistemas de más incógnitas la idea es exactamente la misma: sustituir la columna de la variable que buscas por la columna de resultados y dividir entre <code>D</code>.</p>
+        </div>
+      </section>
+
+      <!-- 3. Ecuaciones Cuadráticas -->
+      <section class="product-section">
+        <h2>3. Ecuaciones Cuadráticas</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Una ecuación cuadrática es una ecuación de segundo grado donde el mayor exponente de la incógnita es 2. Su forma general es: <code>ax<sup>2</sup> + bx + c = 0</code> (con <code>a ≠ 0</code>).
+          <br><br>
+          Aunque se pueden resolver factorizando o completando el cuadrado, la herramienta que nunca falla es la <strong>fórmula general</strong>: <code>x = (-b ± √(b<sup>2</sup> - 4ac)) / 2a</code>. A lo que queda dentro de la raíz se le llama <strong>discriminante</strong> (<code>Δ = b<sup>2</sup> - 4ac</code>), y nos dice cuántas soluciones reales hay:
+          <ul style="margin-top: 10px;">
+            <li><strong>Δ &gt; 0:</strong> Hay dos soluciones reales diferentes.</li>
+            <li><strong>Δ = 0:</strong> Hay una única solución real (doble).</li>
+            <li><strong>Δ &lt; 0:</strong> No hay soluciones reales; las dos son complejas conjugadas.</li>
+          </ul>
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>x<sup>2</sup> - 5x + 6 = 0</code>
+          <ol>
+            <li>Identificamos coeficientes: <code>a = 1, b = -5, c = 6</code>.</li>
+            <li>Calculamos el discriminante: <code>Δ = (-5)<sup>2</sup> - 4(1)(6) = 25 - 24 = 1</code>.</li>
+            <li>Sustituimos en la fórmula general: <code>x = (5 ± √1) / 2</code>.</li>
+            <li>Sacamos ambas raíces: <code>x<sub>1</sub> = (5 + 1) / 2 = 3</code> y <code>x<sub>2</sub> = (5 - 1) / 2 = 2</code>.</li>
+          </ol>
+          <p class="sum"><strong>Resultado:</strong> <code>x = 3</code> y <code>x = 2</code>.</p>
+        </div>
+      </section>
+
+      <!-- 4. Ecuaciones Matriciales -->
+      <section class="product-section">
+        <h2>4. Ecuaciones Matriciales</h2>
+        <div class="rule">
+          <strong>Regla:</strong> Una ecuación matricial funciona parecido a una ecuación normal, solo que aquí la incógnita es una matriz completa (por ejemplo <code>X</code>). Si tenemos la forma <code>AX = B</code> y sabemos que <code>A</code> es cuadrada e invertible, despejamos <code>X</code> multiplicando por <code>A<sup>-1</sup></code> por la izquierda: <code>X = A<sup>-1</sup>B</code>
+        </div>
+        <div class="example">
+          <strong>Ejemplo:</strong> <code>A = [[2, 0], [0, 3]]</code> y <code>B = [[4], [9]]</code>
+          <ol>
+            <li>Obtenemos la inversa de A: <code>A<sup>-1</sup> = [[1/2, 0], [0, 1/3]]</code>.</li>
+            <li>Multiplicamos <code>A<sup>-1</sup></code> por <code>B</code>: <code>X = [[1/2, 0], [0, 1/3]] × [[4], [9]]</code>.</li>
+            <li>Obtenemos <code>X = [[2], [3]]</code>.</li>
+          </ol>
+          <p class="sum"><strong>Solución:</strong> <code>x = 2, y = 3</code>.</p>
+        </div>
+      </section>
+
+      <!-- Conclusión Matrices IV -->
+      <section class="product-section" style="border-left: 5px solid #68d391;">
+        <h2>Conclusión</h2>
+        <p>Con estos métodos cerramos el recorrido por matrices y ecuaciones: desde las operaciones básicas hasta determinantes, sistemas lineales con Gauss, Gauss-Jordan, Cramer e inversas, que son la base para resolver problemas reales en ingeniería, física y computación.</p>
+      </section>
+
+    </article>
+  </div>
+
+  <script>
+    function toggleTable(tableId, btnElement) {
+      const tableContainer = document.getElementById(tableId);
+      
+      if (tableContainer.classList.contains('hidden')) {
+        tableContainer.classList.remove('hidden');
+        btnElement.textContent = "Ocultar comprobación";
+        btnElement.style.backgroundColor = "#2b6cb0"; 
+      } else {
+        tableContainer.classList.add('hidden');
+        btnElement.textContent = "Ver comprobación";
+        btnElement.style.backgroundColor = "#4a5568"; 
+      }
+    }
+  </script>
+</body>
+</html>
